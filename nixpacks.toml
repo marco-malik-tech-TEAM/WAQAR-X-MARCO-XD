@@ -1,0 +1,5 @@
+[phases.setup]
+nixPkgs = ["...", "ffmpeg", "python3", "fontconfig"]
+
+[variables]
+NIXPACKS_NODE_VERSION = "22"
