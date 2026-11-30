@@ -1,6 +1,6 @@
 "use strict";
 /**
- * .muth — funny prank sequence (English). Tags only the person who runs the command.
+ * .muth — funny Urdu sequence. Tags only the person who runs the command.
  */
 async function muthCmd(sock, chatId, msg) {
   const sender = msg.key.participant || (msg.key.fromMe ? sock.user.id.split(":")[0] + "@s.whatsapp.net" : msg.key.remoteJid);
@@ -8,18 +8,18 @@ async function muthCmd(sock, chatId, msg) {
   const mentions = [sender];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const steps = [
-    `🎯 Target locked: ${tag}`,
-    `🔥 Things are heating up for ${tag}... 🔥`,
-    `🖐️ Hand is ready... ✅`,
-    `🧴 Applying lotion and getting ready... 😏`,
-    `🚀 Let's begin...`,
+    `🎯 ٹارگٹ فکس: ${tag}`,
+    `🔥 ماحول گرم ہو رہا ہے ${tag} ... 🔥`,
+    `🖐️ ہاتھ ریڈی ہے ... ✅`,
+    `🧴 شیمپو اور تیل لگا رہا ہوں ... 😏`,
+    `🚀 اسٹارٹ کرتے ہیں ...`,
     ...[1, 2, 3, 4, 5].map((n) => `${n} ${"✊".repeat(n)}`),
     ...[1, 2, 3, 4, 5].map((n) => `${n} ${Array.from({ length: n }, (_, i) => (i % 2 ? "💦" : "💧")).join("")}`),
-    `😫 Phew!! 🙌🙌🙌`,
-    `😮‍💨 Mission accomplished... 🤤`,
+    `😫 اُف!! 🙌🙌🙌`,
+    `😮‍💨 مزا آ گیا ... 🤤`,
     `😂🤣😂🤣😂🤣😂🤣`,
-    `🏁 ${tag}, mission complete! 😂`,
-    `🚿 Better go take a shower right now! 🛁🤣`,
+    `🏁 ${tag} آپ نے مُٹھ مار لی، آپ نے اپنا کام تمام کر لیا! 😂`,
+    `🚿 صبح اٹھ کر نہا لینا ... نہیں نہیں، ابھی بھی نہا لو! 🛁🤣`,
   ];
   try {
     try { await sock.sendPresenceUpdate("composing", chatId); } catch (_) {}
