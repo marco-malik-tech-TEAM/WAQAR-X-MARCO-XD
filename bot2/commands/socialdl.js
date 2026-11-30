@@ -1,7 +1,9 @@
 "use strict";
 const axios = require("axios");
 const { fetchMedia, UA } = require("../utils/socialFetch");
-const { sendVideo } = require("../utils/videoSend");
+const { sendVideo, sendVideoFile } = require("../utils/videoSend");
+const { download: downloadWithYtDlp } = require("../utils/ytdlp");
+const kit = require("../utils/mediaKit");
 
 const MAX_IMG = 15 * 1024 * 1024;
 
@@ -23,20 +25,33 @@ function makeCmd({ name, aliases, description, platform, match, usage, icon, lab
       const status = await sock.sendMessage(chat, { text: "⏳ Downloading " + label + "..." }, { quoted: msg });
       const edit = (text) => sock.sendMessage(chat, { text, edit: status.key }).catch(() => {});
       try {
-        const media = await fetchMedia(platform, link);
-        const caption = icon + " *" + (media.title || label).slice(0, 200) + "*\n\n> _MARCO X WAQAR MD_";
-        let sent = 0, lastErr;
-        if (media.videos.length) {
+        let media = null, resolverErr;
+        try { media = await fetchMedia(platform, link); } catch (e) { resolverErr = e; }
+        const title = media?.title || label;
+        const caption = icon + " *" + title.slice(0, 200) + "*\n\n> _MARCO X WAQAR MD_";
+        let sent = 0, lastErr = resolverErr;
+        if (media?.videos?.length) {
           // try each candidate video link until one is a real, playable video
           for (const v of media.videos.slice(0, 4)) {
             try { await sendVideo(sock, chat, v, { title: media.title || label, caption, quoted: msg }); sent = 1; break; }
             catch (e) { lastErr = e; console.error("[" + name + "] video candidate failed:", e.message); }
           }
         }
-        if (!sent && media.images.length) {
+        if (!sent && media?.images?.length) {
           for (const im of media.images.slice(0, 10)) {
             try { await sendImage(sock, chat, im, caption, msg); sent++; } catch (e) { lastErr = e; }
           }
+        }
+        if (!sent && platform === "tiktok") {
+          const dir = kit.makeDir("tiktok");
+          try {
+            const file = await downloadWithYtDlp(link, { dir, kind: "youtube", format: "bv*+ba/b", timeoutMs: 12 * 60 * 1000 });
+            await sendVideoFile(sock, chat, file, { title, caption, quoted: msg });
+            sent = 1;
+          } catch (e) {
+            lastErr = e;
+            console.error("[tiktok] yt-dlp fallback failed:", e.message);
+          } finally { kit.rmDir(dir); }
         }
         if (!sent) throw lastErr || new Error("no downloadable media found");
         return edit("✅ " + label + " downloaded successfully!");

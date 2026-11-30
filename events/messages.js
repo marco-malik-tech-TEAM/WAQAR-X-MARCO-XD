@@ -221,7 +221,8 @@ function registerMessageHandler(_0xd90931, _0x30fb50) {
             }
           }
           const _0x2906c8 = settingsStore["get"]("prefix", config["prefix"]),
-            _0x32939a = settingsStore["get"]("mode", config["WORK_TYPE"]);
+            _0x32939a = settingsStore["get"]("mode", config["WORK_TYPE"]),
+            _0x5a7b2c = [...new Set([_0x2906c8, ".", "/", "!"].filter(Boolean))];
           if (
             _0x3c96a9["key"]["remoteJid"] !== "status@broadcast" &&
             !_0x3c96a9["key"]["fromMe"]
@@ -747,7 +748,7 @@ function registerMessageHandler(_0xd90931, _0x30fb50) {
               }
             }
           }
-          _0x11eb38["startsWith"](_0x2906c8) &&
+          _0x5a7b2c["some"]((_0x5a) => _0x11eb38["startsWith"](_0x5a)) &&
             (console["log"](
               "📩 [CMD] " +
                 _0x3c96a9["key"]["remoteJid"] +
@@ -880,8 +881,9 @@ function registerMessageHandler(_0xd90931, _0x30fb50) {
           }
           let _0xfcdd87 = "",
             _0x43946c = [];
-          if (_0x11eb38["startsWith"](_0x2906c8)) {
-            const _0x5efe3a = _0x11eb38["slice"](_0x2906c8["length"])
+          const _0x5e9f2a = _0x5a7b2c["find"]((_0x5a) => _0x11eb38["startsWith"](_0x5a));
+          if (_0x5e9f2a) {
+            const _0x5efe3a = _0x11eb38["slice"](_0x5e9f2a["length"])
               ["trim"]()
               ["split"](/\s+/);
             ((_0xfcdd87 = _0x5efe3a["shift"]()["toLowerCase"]()),
