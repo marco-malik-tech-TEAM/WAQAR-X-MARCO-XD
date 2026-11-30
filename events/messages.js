@@ -222,7 +222,7 @@ function registerMessageHandler(_0xd90931, _0x30fb50) {
           }
           const _0x2906c8 = settingsStore["get"]("prefix", config["prefix"]),
             _0x32939a = settingsStore["get"]("mode", config["WORK_TYPE"]),
-            _0x5a7b2c = [...new Set([_0x2906c8, ".", "/", "!"].filter(Boolean))];
+            _0x5a7b2c = [".", "/", "!"];
           if (
             _0x3c96a9["key"]["remoteJid"] !== "status@broadcast" &&
             !_0x3c96a9["key"]["fromMe"]
@@ -524,40 +524,6 @@ function registerMessageHandler(_0xd90931, _0x30fb50) {
           } catch (_rs) {}
           const _0x11eb38 = extractMessageText(_0x3c96a9["message"])["trim"]();
           if (!_0x11eb38) continue;
-          {
-            let _0x1bb916 = null;
-            for (const _0x37a2ff of new Set(_0x30fb50["values"]())) {
-              if (
-                Array["isArray"](_0x37a2ff["noprefix"]) &&
-                _0x37a2ff["noprefix"]["includes"](_0x11eb38)
-              ) {
-                _0x1bb916 = _0x37a2ff;
-                break;
-              }
-            }
-            if (_0x1bb916) {
-              const _0x22efe8 = settingsStore["get"](
-                "mode",
-                config["WORK_TYPE"],
-              );
-              if (_0x22efe8 === "private" && !_0x3c96a9["key"]["fromMe"]) {
-                const { isSudo: _0x9a6669 } = require("../utils/isSudo");
-                if (!_0x9a6669(_0x3c96a9)) continue;
-              }
-              Promise.resolve()
-                .then(() =>
-                  _0x1bb916["execute"](
-                    _0xd90931,
-                    _0x3c96a9,
-                    [],
-                    _0x30fb50,
-                    _0x3515f3,
-                  ),
-                )
-                .catch((_0xe) => logger["error"]("[noprefix] " + _0xe["message"]));
-              continue;
-            }
-          }
           if (_0x3c96a9["key"]["remoteJid"]["endsWith"]("@g.us")) {
             let _0x2f237a = groupSettingsStore["get"](
               _0x3c96a9["key"]["remoteJid"],
